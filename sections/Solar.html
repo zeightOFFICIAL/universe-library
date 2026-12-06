@@ -1,0 +1,30 @@
+{% load versioned %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{% vstatic 'Icons/UniverseFavicon.svg' %}">
+<title>Sol · Universe Library</title>
+<link rel="stylesheet" href="{% vstatic 'Styles/Tokens.css' %}">
+<link rel="stylesheet" href="{% vstatic 'Styles/Solar.css' %}">
+{% galaxy_importmap %}
+</head>
+<body>
+<canvas aria-label="Solar neighbourhood. Drag to orbit, scroll to zoom."></canvas>
+<header><a href="/">‹ Galaxy</a><a href="?view=library">Solar library ↗</a></header>
+<main aria-live="polite">
+<small>Solar system</small>
+<h1>Sol</h1>
+<p>Explore the eight planets and the Moon.</p>
+</main>
+<footer>
+<nav aria-label="Focus on"></nav>
+<div><button id="play">Pause</button> <button id="paths" aria-pressed="true">Orbits</button></div>
+<span>Drag to orbit · Scroll to zoom · Bodies enlarged · Distances compressed · Illustrative motion · Artistic comets</span>
+<details><summary>Maps</summary><a href="https://github.com/mrdoob/three.js/tree/r169/examples/textures/planets">Three.js planet textures</a> · <a href="https://svs.gsfc.nasa.gov/4720/">NASA SVS / LRO elevation</a> · <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (resized, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</details>
+</footer>
+<script type="module" src="{% vstatic 'Scripts/Solar.js' %}"></script>
+</body>
+</html>
+

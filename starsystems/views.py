@@ -147,6 +147,8 @@ def alpha_system_page(request) -> HttpResponse:
 
 
 def solar_system_page(request) -> HttpResponse:
+    if request.GET.get("view") != "library":
+        return render(request, "Solar.html")
     return render(
         request,
         "System.html",
