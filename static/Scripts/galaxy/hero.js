@@ -130,6 +130,26 @@ const NOISE = /* glsl */ `
     }
 `;
 
+const PLANET_FRAGMENT = /* glsl */ `
+    uniform float uTime, uSeed, uOpacity;
+    varying vec2 vUv;
+    ${NOISE}
+    void main() {
+        vec2 p = vUv * 1.1;
+        float r = length(p);
+        if (r > 1.0) discard;
+        vec3 n = vec3(p, sqrt(max(0.0, 1.0 - r*r)));
+        float a = uTime * 0.085 + uSeed;
+        vec2 q = vec2(dot(n.xz, vec2(cos(a), sin(a))), n.y) * 3.0 + uSeed;
+        float land = smoothstep(0.48, 0.55, fbm(q));
+        vec3 surface = mix(vec3(0.025,0.12,0.32), vec3(0.25,0.36,0.17), land);
+        surface = mix(surface, vec3(0.9), smoothstep(0.51,0.75,fbm(q*2.2 + uTime*0.025)));
+        float light = max(0.0, dot(n, normalize(vec3(-0.8,0.45,0.45))));
+        vec3 col = surface * (0.06 + light) + vec3(0.2,0.55,1.0) * pow(1.0-n.z,3.0) * (light+0.2);
+        gl_FragColor = vec4(col,1.0) * uOpacity * (1.0-smoothstep(0.99,1.0,r));
+    }
+`;
+
 const STAR_FRAGMENT = /* glsl */ `
     uniform vec3 uColor;
     uniform float uTime;
@@ -149,15 +169,20 @@ const STAR_FRAGMENT = /* glsl */ `
             float mu = sqrt(1.0 - d * d);
             // limb darkening: the edge of a star is cooler and dimmer than its middle
             float limb = 0.35 + 0.65 * mu;
-            vec2 q = vUv / uDisc / (0.4 + 0.6 * mu) * 5.0 + uSeed * 17.0;
-            float cells = 0.6 * noise(q + uTime * 0.07) + 0.4 * noise(q * 2.4 - uTime * 0.11);
+            vec3 n = vec3(vUv / uDisc, mu);
+            float phase = uTime * (0.16 - 0.04 * n.y * n.y);
+            n.xz = mat2(cos(phase), sin(phase), -sin(phase), cos(phase)) * n.xz;
+            vec2 q = n.xy * 8.0 + n.z * vec2(3.1, 5.3) + uSeed * 17.0;
+            float cells = noise(q + noise(q * 2.0 + uTime * 0.45)) * 0.65
+                        + noise(q * 4.0 - uTime * 0.3) * 0.35;
             // a hot white heart, the star's own colour towards the limb
-            col = mix(uColor, vec3(1.0), 0.16 * mu * mu) * limb * (0.74 + 0.5 * cells) * 1.12;
+            col = mix(uColor, vec3(1.0), 0.16 * mu * mu) * limb * (0.44 + 1.05 * cells) * 1.12;
         }
         float out_ = max(d - 1.0, 0.0);
         // the corona and the glow of the light scattered in the eye: stars glow (owner, 2026-11-27)
         float glow = (0.95 * exp(-out_ * 2.4) + 0.26 * exp(-out_ * 0.55)) * uGlow;
         float a = atan(vUv.y, vUv.x) + 0.35;
+        glow *= 1.0 + uSpikes * 0.55 * (noise(vec2(cos(a), sin(a)) * 13.0 + out_ - uTime * 0.7) - 0.5);
         float spikes = pow(abs(cos(a * 2.0)), 600.0) * exp(-out_ * 0.6) * 0.4 * uSpikes;
         col += uColor * (glow + spikes) * smoothstep(0.96, 1.04, d);
         col *= 1.0 - smoothstep(0.82, 1.0, r);
@@ -221,7 +246,12 @@ const BLACKHOLE_FRAGMENT = /* glsl */ `
         float inner = 1.9 * s;
         float outer = 4.6 * s;
         float band = smoothstep(inner, inner * 1.12, re) * (1.0 - smoothstep(outer * 0.62, outer, re));
-        float swirl = noise(vec2(atan(e.y, e.x) * 4.0 - uTime * 0.9 + re / s * 1.7, re / s * 3.0));
+        float radius = max(re / s, 1.0);
+        float theta = atan(e.y, e.x) - uTime * 2.6 / pow(radius, 1.5) + radius * 2.0;
+        vec2 flow = vec2(cos(theta), sin(theta));
+        float swirl = noise(flow * 5.0 + radius * 3.0) * 0.7
+                    + noise(flow * 12.0 + radius * 14.0) * 0.3;
+        band *= 0.65 + 0.65 * swirl + 0.17 * sin(radius * 53.0 + swirl * 8.0);
         // the side coming towards us is brighter (Doppler beaming)
         float beaming = 1.0 + 0.75 * p.x / max(re, 0.0001);
         // painted, not measured: a gold-white inner disk, a deep orange rim
@@ -484,7 +514,9 @@ export class Hero {
             );
             return this.finishShow();
         }
-        if (hero.type === "star") {
+        if (hero.type === "planet") {
+            this.billboard(this.material(PLANET_FRAGMENT, { uSeed: { value: seed } }), size * 1.1);
+        } else if (hero.type === "star") {
             const stars = hero.stars?.length ? hero.stars : [{ t: hero.t ?? 5600, r: 1 }];
             // drawn bigger for a bigger star: a supergiant fills the view (starScale)
             const discs = stars.map((s) => size * starScale(s.r));

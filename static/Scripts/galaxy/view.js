@@ -541,7 +541,11 @@ export class GalaxyView {
         const starHero = (close, stars, color) => ({ type: "star", size: close * 0.09, stars: stars === "pulsar" ? null : stars, color });
         const starFacts = (stars) => {
             if (!Array.isArray(stars) || !stars.length) return [];
-            return [[stars.length > 1 ? `${stars.length} stars` : "Star", stars.map((s) => formatTemperature(s.t)).join(", ")]];
+            return [
+                ["Stars", stars.length],
+                ["Surface temperature", stars.map(s => formatTemperature(s.t)).join(" · ")],
+                ["Radius", stars.map(s => s.r ? formatStarSize(solarRadii(s.r)) : "Unknown").join(" · ")],
+            ];
         };
         const DRAWN = ["Drawn", "Larger than life"];
         // a page's systems: flown to like any other place, the page a button away
@@ -733,7 +737,8 @@ export class GalaxyView {
             const anchored = f.d !== undefined;
             const position = anchored ? truePosition(f.l, f.b, f.d) : new THREE.Vector3(f.x / 1000, 0, f.z / 1000);
             const fromSun = anchored ? f.d : position.distanceTo(SUN) * 1000;
-            const isObject = f.type === "object";
+            const world = ["Trantor", "Terminus", "Cadia", "Macragge", "Trisolaris", "Erid", "Pandora", "Betelgeuse V", "Aurora"].includes(f.name);
+            const isObject = world || f.type === "object";
             /*
              * A fictional star system is labelled exactly like a real one: those a
              * story sets among the Sun's neighbours join the local view with the
@@ -761,14 +766,15 @@ export class GalaxyView {
             });
             item = info({
                 name: f.name,
-                kicker: `${isObject ? "Place" : "Star system"} from fiction · ${f.source}`,
+                kicker: `${world ? (f.name === "Pandora" ? "Moon" : "Planet") : isObject ? "Place" : "Star system"} from fiction · ${f.source}`,
                 color: "#c7a6ff",
                 position,
                 close,
                 fiction: true,
                 layers: ["fiction", isObject ? "objects" : "systems"],
                 about: f.note,
-                hero: isObject ? { type: "cube", size: close * 0.096, color: "#c7a6ff" } : starHero(close, null, "#c7a6ff"),
+                hero: world ? { type: "planet", size: close * 0.15, seed: f.name.charCodeAt(0) * 0.137 + f.name.length }
+                    : isObject ? { type: "cube", size: close * 0.096, color: "#c7a6ff" } : starHero(close, null),
                 // a reference picture from the story, always with its source
                 ...photo(f),
                 facts: () => [
@@ -777,7 +783,7 @@ export class GalaxyView {
                     DRAWN,
                 ],
             });
-            this.places.push({ kind: "fiction", type: f.type, data: f, marker, fly, position, distance: fromSun, filter: "fiction" });
+            this.places.push({ kind: "fiction", type: isObject ? "object" : "system", data: f, marker, fly, position, distance: fromSun, filter: "fiction" });
         }
 
         /*
@@ -855,11 +861,11 @@ export class GalaxyView {
                 facts: () => {
                     const rows = [["Distance", formatLy(o.d)]];
                     if (o.mass) rows.push(["Mass", formatMass(solarMasses(o.mass))]);
-                    if (o.kind === "blackhole") rows.push(["Event horizon", `${formatHorizon(schwarzschildKm(o.mass))} radius`]);
+                    if (o.kind === "blackhole" && o.mass) rows.push(["Event horizon", `${formatHorizon(schwarzschildKm(o.mass))} radius`]);
                     if (o.radiusKm) rows.push(["Diameter", formatSize(o.radiusKm * 2)]);
                     if (o.radius) rows.push(["Radius", formatStarSize(solarRadii(o.radius))]);
-                    if (o.temperature) rows.push(["Surface", formatTemperature(o.temperature)]);
-                    if (o.luminosity) rows.push(["Brightness", formatLuminosity(o.luminosity)]);
+                    if (o.temperature) rows.push(["Surface temperature", formatTemperature(o.temperature)]);
+                    if (o.luminosity) rows.push(["Luminosity", formatLuminosity(o.luminosity)]);
                     rows.push(DRAWN);
                     return rows;
                 },
@@ -1036,6 +1042,8 @@ export class GalaxyView {
                 hero: { type: "cube", size: close * 0.096, color: "#ff8fb0" },
                 facts: () => [
                     ["Sent", "16 November 1974"],
+                    ["Pulses", "1,679"],
+                    ["Message grid", "73 × 23"],
                     ["Out now", formatLy(ARECIBO_LY)],
                     ["Bound for", `${ARECIBO.target}, ${formatLy(ARECIBO.targetLy)}`],
                     ["Arrives in", `about ${Math.round((ARECIBO.targetLy - ARECIBO_LY) / 1000)},000 years`],
@@ -1933,13 +1941,93 @@ export class GalaxyView {
         card.querySelector(".InfoAbout, .DetailAbout").textContent = item.about || "";
         const facts = card.querySelector(".InfoFacts");
         facts.replaceChildren();
-        for (const [label, value] of item.facts ? item.facts() : []) {
+        const notes = {
+            star: "The visible surface is the photosphere. Rising hot gas and sinking cooler gas give it a grainy texture.",
+            planet: "The bright edge traces the atmosphere. The terrain, clouds and rotation are an artist’s interpretation.",
+            blackhole: "The dark shadow is larger than the event horizon. Gravity bends light from the far side of the disk into arcs. The glowing gas is illustrative.",
+            neutron: "A collapsed stellar core can sweep beams across the sky. We detect pulses when a beam crosses Earth.",
+            open: "These stars formed together in a cloud of gas. Galactic tides gradually pull the group apart.",
+            globular: "Gravity binds a dense population of mostly old stars. The brightest giants stand out among much fainter members.",
+            planetary: "A dying star shed these outer layers. Its exposed hot core lights the expanding gas.",
+            nebula: "Gas can glow or scatter nearby starlight. Dense dust can block the light behind it, forming dark lanes.",
+            remnant: "A supernova blast wave sweeps through surrounding gas. Compressed material traces the expanding shell.",
+            cube: item.fiction ? "The symbol marks a story location. Its shape and size are schematic." : "The marker shows the direction of travel. Signal delay increases with distance from Earth."
+        };
+        if (card === this.detail) {
+            const note = document.createElement("span");
+            note.className = "DetailNote";
+            note.textContent = notes[item.hero?.type] || "";
+            card.querySelector(".InfoAbout, .DetailAbout").append(note);
+        }
+        const p = item.position;
+        const type = item.hero?.type;
+        const metrics = new Map(item.facts?.() || []);
+        for (const key of ["Drawn", "Distance", "From the Sun", "From the galactic centre"]) metrics.delete(key);
+        const fields = {
+            star: ["Mass", "Radius", "Surface temperature", "Luminosity"],
+            neutron: ["Mass", "Diameter", "Surface temperature", "Spin period"],
+            blackhole: ["Mass", "Event horizon", "Spin"],
+            planet: ["Mass", "Radius", "Surface temperature", "Orbital period"],
+            open: ["Across", "Age", "Members"],
+            globular: ["Across", "Age", "Members"],
+            nebula: ["Across", "Gas temperature", "Mass"],
+            planetary: ["Across", "Age", "Expansion speed"],
+            remnant: ["Across", "Age", "Expansion speed"],
+            cube: item.layers.includes("earth") ? [] : item.fiction ? ["Size", "Mass"] : ["Launch date", "Speed", "Mass"],
+        };
+        for (const key of fields[type] || []) if (!metrics.has(key)) metrics.set(key, null);
+        const rows = [
+            ["From Sol", formatDistance(p.distanceTo(SUN) * 1000)],
+            ["From galactic core", formatDistance(p.length() * 1000)],
+            ["Sector", sectorName(p) || "Outside grid"],
+            ["X · Y · Z (kly)", this.coordsText(p)],
+            ...metrics,
+        ];
+        const tags = document.createElement("div");
+        tags.className = "MetricTags";
+        for (const text of [item.fiction && "Fiction", item.fiction ? "Approximate map position" : "Approximate measurements"].filter(Boolean)) {
+            const tag = document.createElement("span");
+            tag.textContent = text;
+            tags.append(tag);
+        }
+        card.querySelector(".MetricTags")?.remove();
+        facts.before(tags);
+        for (const [label, value] of rows) {
             const dt = document.createElement("dt");
             dt.textContent = label;
             const dd = document.createElement("dd");
-            dd.textContent = value;
+            dd.textContent = value ?? "Unknown";
+            dd.classList.toggle("Unknown", value == null);
             facts.append(dt, dd);
         }
+    }
+
+    showNearby(item) {
+        const panel = this.nearby ??= document.createElement("nav");
+        panel.className = "Nearby";
+        panel.setAttribute("aria-label", "Nearby destinations");
+        const ranked = this.infoItems.filter(other => other !== item && (!other.fiction || this.layerState.fiction))
+            .map(other => ({ other, ly: other.position.distanceTo(item.position) * 1000 }))
+            .sort((a, b) => a.ly - b.ly);
+        const cloud = ranked.find(({ other }) => ["open", "globular", "planetary", "nebula"].includes(other.hero?.type));
+        const rows = ranked.slice(0, 5);
+        if (cloud && !rows.includes(cloud)) rows[4] = cloud;
+        const title = document.createElement("strong");
+        title.textContent = "Nearby on the map";
+        panel.replaceChildren(title);
+        for (const { other, ly } of rows) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = other.name;
+            const sub = document.createElement("small");
+            sub.textContent = other.kicker.split(" · ")[0] + " · " + (ly < 1e-10 ? "Same map location" :
+                (item.fiction || other.fiction ? "≈ " : "") + formatDistance(ly));
+            button.append(sub);
+            button.onclick = () => this.visit(other);
+            panel.append(button);
+        }
+        if (window.innerWidth < 800) this.detail.querySelector(".DetailText").append(panel);
+        else this.root.append(panel);
     }
 
     bindInfo() {
@@ -1963,6 +2051,7 @@ export class GalaxyView {
     openDetail(item) {
         this.detailItem = item;
         this.renderInfo(this.detail, item);
+        this.showNearby(item);
         this.detail.hidden = false;
         this.root.classList.add("DetailOpen");
         if (this.hero.item !== item) this.hero.show(item);
@@ -1988,6 +2077,7 @@ export class GalaxyView {
         if (!this.detailItem) return;
         const item = this.detailItem;
         this.detailItem = null;
+        this.nearby?.remove();
         this.detail.hidden = true;
         this.hero.hide();
         this.leader?.classList.remove("Drawn");
@@ -2169,6 +2259,9 @@ export class GalaxyView {
     }
 
     resize() {
+        if (this.detailItem && this.nearby && (this.detail.contains(this.nearby)) !== (window.innerWidth < 800)) {
+            this.showNearby(this.detailItem);
+        }
         const width = this.root.clientWidth || window.innerWidth;
         const height = this.root.clientHeight || window.innerHeight;
         this.renderer.setSize(width, height, false);
@@ -2526,7 +2619,7 @@ export class GalaxyView {
         this.history.group.visible = earth > 0;
         if (earth) updateHistory(this.history, cameraDistance, earth);
         updateTerritories(this.territories, ui && this.layerState.territories === true ? (1 - local) * smoothstep(0.04, 0.2, elevation) : 0);
-        this.hero.update(this.camera, now, dt, this.renderer.getPixelRatio());
+        this.hero.update(this.camera, this.reducedMotion.matches ? 0 : now, dt, this.renderer.getPixelRatio());
 
         /*
          * The core obeys the same dust as everything else, which until now it did not:

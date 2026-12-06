@@ -2604,7 +2604,7 @@ button.GalaxyMember {
 
 
 /* the rest of the interface steps away while the panel is open */
-.GalaxyView.DetailOpen > :not(canvas):not(.GalaxyDetail):not(.DetailLeader):not(.GalaxyLoader):not(dialog) {
+.GalaxyView.DetailOpen > :not(canvas):not(.GalaxyDetail):not(.Nearby):not(.DetailLeader):not(.GalaxyLoader):not(dialog) {
     opacity: 0 !important;
     pointer-events: none !important;
     visibility: hidden
@@ -2725,6 +2725,7 @@ button.GalaxyMember {
 .GalaxySettingsPanel::after,
 .GalaxyLegend::after,
 .GalaxyLayerTip::after,
+.GalaxyView > .Nearby::after,
 .GalaxyDetail::after,
 .SettingsPanel::after {
     animation: UlEdgeTurn var(--ul-edge-period) linear infinite;
@@ -2898,7 +2899,8 @@ button.GalaxyMember {
     .GalaxySettingsPanel::after,
     .GalaxyLegend::after,
     .GalaxyLayerTip::after,
-    .GalaxyDetail::after,
+    .GalaxyView > .Nearby::after,
+.GalaxyDetail::after,
     .SettingsPanel::after,
     .GalaxyLegend::before {
         animation: none
@@ -2938,6 +2940,7 @@ button.GalaxyMember {
 .GalaxyLegend,
 .GalaxyLayerTip,
 .GalaxyDetail,
+.GalaxyView > .Nearby,
 .SettingsPanel {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -3565,4 +3568,116 @@ button.CatalogueOpen {
     stroke-linecap: round;
     stroke-width: 1.6;
     width: 12px
+}
+
+.GalaxyView > .Nearby {
+    position: absolute;
+    left: var(--galaxy-gap);
+    top: var(--galaxy-gap);
+    z-index: 40;
+    width: min(22vw, 16rem);
+    max-height: 85%;
+    overflow: auto;
+    border-radius: var(--galaxy-radius);
+}
+.Nearby {
+    box-sizing: border-box;
+    padding: var(--ul-size-sm);
+    color: var(--galaxy-ink);
+    font-size: var(--ul-ui-body);
+}
+.Nearby strong, .MetricTags {
+    font-size: var(--ul-ui-label);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+.Nearby strong {
+    display: block;
+    padding: var(--ul-size-sm);
+}
+.Nearby button {
+    display: block;
+    width: 100%;
+    padding: var(--ul-size-sm);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: var(--galaxy-radius-small);
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+.Nearby button:hover, .Nearby button:focus-visible {
+    background: var(--ul-state-hover);
+}
+.Nearby small {
+    display: block;
+    margin-top: .3em;
+    color: var(--ul-space-300);
+    font-size: var(--ul-ui-label);
+}
+.GalaxyDetail .DetailText {
+    gap: var(--ul-size-sm);
+    padding: var(--ul-size-md);
+}
+.GalaxyDetail .DetailName { font-size: var(--ul-ui-title2) }
+.GalaxyDetail .DetailAbout {
+    font-size: var(--ul-ui-body);
+    line-height: 1.45;
+    margin: 0;
+}
+.DetailNote {
+    display: block;
+    margin-top: .45em;
+    color: var(--ul-space-200);
+    font-size: var(--ul-ui-callout);
+}
+.GalaxyDetail .DetailFigure:not(.CreditOnly) {
+    width: min(60%, var(--ul-size-4xl));
+    align-self: center;
+    margin: 0;
+}
+.GalaxyDetail .DetailFigure .DetailImage {
+    max-height: var(--ul-size-3xl);
+    object-fit: contain;
+}
+.MetricTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5em;
+    color: var(--ul-space-200);
+    font-size: var(--ul-ui-caption);
+    letter-spacing: .06em;
+}
+.MetricTags span {
+    padding: .35em .7em;
+    border-radius: var(--ul-radius-pill);
+    background: var(--ul-state-hover);
+}
+.Fiction .MetricTags span:first-child { color: var(--ul-violet-200) }
+.GalaxyDetail .InfoFacts {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--galaxy-line);
+    border-radius: var(--galaxy-radius-small);
+    overflow: hidden;
+    font-size: var(--ul-ui-callout);
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+.GalaxyDetail .InfoFacts :is(dt, dd) {
+    padding: .42em .75em;
+    overflow-wrap: anywhere;
+}
+.GalaxyDetail .InfoFacts dt, .GalaxyDetail .InfoFacts .Unknown {
+    color: var(--ul-space-300);
+    letter-spacing: normal;
+}
+.GalaxyDetail .InfoFacts :is(:nth-child(4n+1), :nth-child(4n+2)) {
+    background: var(--ul-state-hover);
+}
+.GalaxyDetail .InfoFacts :nth-child(7), .GalaxyDetail .InfoFacts :nth-child(8) {
+    border-bottom: 1px solid var(--galaxy-line);
 }
