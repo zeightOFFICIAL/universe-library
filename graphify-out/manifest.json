@@ -1,0 +1,380 @@
+{
+  "design/check_galaxy.py": {
+    "mtime": 1795802676.7560773,
+    "seen": 1796909587.5717769,
+    "ast_hash": "58d6f47a3cdd2288edba7182a2655573",
+    "semantic_hash": "58d6f47a3cdd2288edba7182a2655573"
+  },
+  "design/logo.py": {
+    "mtime": 1795545022.0513375,
+    "seen": 1796909587.5717816,
+    "ast_hash": "46449fb7a42d28e7447d7284a172de13",
+    "semantic_hash": "46449fb7a42d28e7447d7284a172de13"
+  },
+  "design/palette.py": {
+    "mtime": 1795544792.2883356,
+    "seen": 1796909587.5717835,
+    "ast_hash": "a03e58f719d4c2f0b4980e101bd0f9cb",
+    "semantic_hash": "a03e58f719d4c2f0b4980e101bd0f9cb"
+  },
+  "manage.py": {
+    "mtime": 1789728217.0464303,
+    "seen": 1796909587.5717847,
+    "ast_hash": "17d3c95551a48fdede06b61217ea3b83",
+    "semantic_hash": "17d3c95551a48fdede06b61217ea3b83"
+  },
+  "mysite/PredefinedSystems/AlphaCentauri.py": {
+    "mtime": 1789728217.0464303,
+    "seen": 1796909587.5717854,
+    "ast_hash": "6215d44c1844483aa9a52dd537205301",
+    "semantic_hash": "6215d44c1844483aa9a52dd537205301"
+  },
+  "mysite/PredefinedSystems/SolarSystem.py": {
+    "mtime": 1789728217.0474346,
+    "seen": 1796909587.5717862,
+    "ast_hash": "b132c3bca304e80524fea4b7f6c622b1",
+    "semantic_hash": "b132c3bca304e80524fea4b7f6c622b1"
+  },
+  "mysite/ServerScripts.py": {
+    "mtime": 1795640568.3614275,
+    "seen": 1796909587.571787,
+    "ast_hash": "89dd85070d36199edf7756898cc821f6",
+    "semantic_hash": "89dd85070d36199edf7756898cc821f6"
+  },
+  "mysite/Types/ObjectType.py": {
+    "mtime": 1789728217.0504308,
+    "seen": 1796909587.5717878,
+    "ast_hash": "b69778a4f9ea1f449dffb3edc78f87c4",
+    "semantic_hash": "b69778a4f9ea1f449dffb3edc78f87c4"
+  },
+  "mysite/Types/PanelType.py": {
+    "mtime": 1789728217.0504308,
+    "seen": 1796909587.5717885,
+    "ast_hash": "b015628791fe9b704852a0098381d831",
+    "semantic_hash": "b015628791fe9b704852a0098381d831"
+  },
+  "mysite/Types/StyleType.py": {
+    "mtime": 1791383786.917281,
+    "seen": 1796909587.5717893,
+    "ast_hash": "6ed86c924bd79c1ff5ff941fdc03703b",
+    "semantic_hash": "6ed86c924bd79c1ff5ff941fdc03703b"
+  },
+  "mysite/Types/SystemType.py": {
+    "mtime": 1789728911.634458,
+    "seen": 1796909587.5717897,
+    "ast_hash": "a54dee6c14a9ee0a3093057c9902de8d",
+    "semantic_hash": "a54dee6c14a9ee0a3093057c9902de8d"
+  },
+  "mysite/__init__.py": {
+    "mtime": 1789728217.0514307,
+    "seen": 1796909587.571791,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "mysite/asgi.py": {
+    "mtime": 1789728217.0524309,
+    "seen": 1796909587.5717914,
+    "ast_hash": "a0ee98ad59e42f0478a65dcfc7e012b9",
+    "semantic_hash": "a0ee98ad59e42f0478a65dcfc7e012b9"
+  },
+  "mysite/settings.py": {
+    "mtime": 1795802415.7649024,
+    "seen": 1796909587.5717921,
+    "ast_hash": "405e3d6b97f8d57caeccd367a7debf56",
+    "semantic_hash": "405e3d6b97f8d57caeccd367a7debf56"
+  },
+  "mysite/urls.py": {
+    "mtime": 1789728911.6100175,
+    "seen": 1796909587.5717926,
+    "ast_hash": "ca9c3edbe3a06981c717ba43b6450c11",
+    "semantic_hash": "ca9c3edbe3a06981c717ba43b6450c11"
+  },
+  "mysite/wsgi.py": {
+    "mtime": 1789728217.0534317,
+    "seen": 1796909587.5717933,
+    "ast_hash": "b767b2b7321084ef320093589d8b9c1f",
+    "semantic_hash": "b767b2b7321084ef320093589d8b9c1f"
+  },
+  "starsystems/__init__.py": {
+    "mtime": 1789728217.0578108,
+    "seen": 1796909587.571794,
+    "ast_hash": "bd17331eebce476e1838a6eca365b976",
+    "semantic_hash": "bd17331eebce476e1838a6eca365b976"
+  },
+  "starsystems/apps.py": {
+    "mtime": 1789728217.0578108,
+    "seen": 1796909587.5717945,
+    "ast_hash": "9cf1b2199111f7112eb1ec4e14561f69",
+    "semantic_hash": "9cf1b2199111f7112eb1ec4e14561f69"
+  },
+  "starsystems/galaxy.py": {
+    "mtime": 1795802395.2145212,
+    "seen": 1796909587.5717952,
+    "ast_hash": "04807e724bb0633cdfd2d876ec976f49",
+    "semantic_hash": "04807e724bb0633cdfd2d876ec976f49"
+  },
+  "starsystems/image_sources.py": {
+    "mtime": 1795721137.8138063,
+    "seen": 1796909587.5717957,
+    "ast_hash": "673f4e934f338670775959be700b5e7e",
+    "semantic_hash": "673f4e934f338670775959be700b5e7e"
+  },
+  "starsystems/migrations/0001_initial.py": {
+    "mtime": 1789728217.0578108,
+    "seen": 1796909587.5717962,
+    "ast_hash": "496add9a938ee760ef8d9fa82c7275e9",
+    "semantic_hash": "496add9a938ee760ef8d9fa82c7275e9"
+  },
+  "starsystems/migrations/__init__.py": {
+    "mtime": 1789728217.05881,
+    "seen": 1796909587.571797,
+    "ast_hash": "4b423d521feb5e3fa5375fc6f7abebe8",
+    "semantic_hash": "4b423d521feb5e3fa5375fc6f7abebe8"
+  },
+  "starsystems/models.py": {
+    "mtime": 1795640524.6825304,
+    "seen": 1796909587.571798,
+    "ast_hash": "2caa76c38122b9f6fd32c774d4a263f4",
+    "semantic_hash": "2caa76c38122b9f6fd32c774d4a263f4"
+  },
+  "starsystems/templatetags/__init__.py": {
+    "mtime": 1795801710.941203,
+    "seen": 1796909587.5717988,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "starsystems/templatetags/versioned.py": {
+    "mtime": 1795801710.9946985,
+    "seen": 1796909587.5717995,
+    "ast_hash": "28b5c99ff7d83c9d5da2bee616059a63",
+    "semantic_hash": "28b5c99ff7d83c9d5da2bee616059a63"
+  },
+  "starsystems/urls.py": {
+    "mtime": 1795441584.3927047,
+    "seen": 1796909587.5718002,
+    "ast_hash": "6e04e6ddadd7d3c1c604c43e0e61395f",
+    "semantic_hash": "6e04e6ddadd7d3c1c604c43e0e61395f"
+  },
+  "starsystems/views.py": {
+    "mtime": 1796554399.172178,
+    "seen": 1796909587.5718012,
+    "ast_hash": "aae1bbbf111ff38fa3375b5497cbc32b",
+    "semantic_hash": "aae1bbbf111ff38fa3375b5497cbc32b"
+  },
+  "static/Scripts/CoreFunctions.js": {
+    "mtime": 1789728217.110557,
+    "seen": 1796909587.571802,
+    "ast_hash": "14c158d47358a84e753788fba3392e27",
+    "semantic_hash": "14c158d47358a84e753788fba3392e27"
+  },
+  "static/Scripts/Sliders.js": {
+    "mtime": 1789729342.1898627,
+    "seen": 1796909587.5718026,
+    "ast_hash": "ec076ed83a7c55f9dcfaed24f752cf53",
+    "semantic_hash": "ec076ed83a7c55f9dcfaed24f752cf53"
+  },
+  "static/Scripts/Solar.js": {
+    "mtime": 1796555041.3791442,
+    "seen": 1796909587.5718033,
+    "ast_hash": "529abed4cb86c385354ce32f6059695d",
+    "semantic_hash": "529abed4cb86c385354ce32f6059695d"
+  },
+  "static/Scripts/galaxy/backdrop.js": {
+    "mtime": 1795811213.1287699,
+    "seen": 1796909587.5718045,
+    "ast_hash": "3a8f9627ad5995eb3961bc2eb719cecf",
+    "semantic_hash": "3a8f9627ad5995eb3961bc2eb719cecf"
+  },
+  "static/Scripts/galaxy/config.js": {
+    "mtime": 1795797914.2020276,
+    "seen": 1796909587.571805,
+    "ast_hash": "9f003dfcfd6d175c2c4c12ae8ddaf470",
+    "semantic_hash": "9f003dfcfd6d175c2c4c12ae8ddaf470"
+  },
+  "static/Scripts/galaxy/dust.js": {
+    "mtime": 1795802372.0966506,
+    "seen": 1796909587.5718057,
+    "ast_hash": "ef9e6abd6b935900aad924fa3502737a",
+    "semantic_hash": "ef9e6abd6b935900aad924fa3502737a"
+  },
+  "static/Scripts/galaxy/hero.js": {
+    "mtime": 1796553379.9734945,
+    "seen": 1796909587.5718067,
+    "ast_hash": "1efd4b46235e9e6a7458afb746f8cedb",
+    "semantic_hash": "1efd4b46235e9e6a7458afb746f8cedb"
+  },
+  "static/Scripts/galaxy/history.js": {
+    "mtime": 1795719267.1075356,
+    "seen": 1796909587.5718074,
+    "ast_hash": "7ce2920cc5334cab29d7c9577d2e197a",
+    "semantic_hash": "7ce2920cc5334cab29d7c9577d2e197a"
+  },
+  "static/Scripts/galaxy/landmarks.js": {
+    "mtime": 1795802395.2145212,
+    "seen": 1796909587.5718083,
+    "ast_hash": "ef9d0a533511e7e94f987f569825f2ea",
+    "semantic_hash": "ef9d0a533511e7e94f987f569825f2ea"
+  },
+  "static/Scripts/galaxy/local.js": {
+    "mtime": 1795443877.822387,
+    "seen": 1796909587.5718088,
+    "ast_hash": "1080334880f7f8a8756d92bf13f1afe1",
+    "semantic_hash": "1080334880f7f8a8756d92bf13f1afe1"
+  },
+  "static/Scripts/galaxy/main.js": {
+    "mtime": 1795647717.3842254,
+    "seen": 1796909587.5718095,
+    "ast_hash": "c061a1b8e7ffffc16b2eecadbf02d31b",
+    "semantic_hash": "c061a1b8e7ffffc16b2eecadbf02d31b"
+  },
+  "static/Scripts/galaxy/markers.js": {
+    "mtime": 1795799182.0801282,
+    "seen": 1796909587.5718102,
+    "ast_hash": "e8da402625bb8f21817f268bd8591834",
+    "semantic_hash": "e8da402625bb8f21817f268bd8591834"
+  },
+  "static/Scripts/galaxy/overlays.js": {
+    "mtime": 1795656444.4979477,
+    "seen": 1796909587.571811,
+    "ast_hash": "b6a187239af0058299892745a50ca9a1",
+    "semantic_hash": "b6a187239af0058299892745a50ca9a1"
+  },
+  "static/Scripts/galaxy/panels.js": {
+    "mtime": 1795802160.5500183,
+    "seen": 1796909587.571812,
+    "ast_hash": "68ba994f04b5477bbe6d9bf5d9df4df1",
+    "semantic_hash": "68ba994f04b5477bbe6d9bf5d9df4df1"
+  },
+  "static/Scripts/galaxy/post.js": {
+    "mtime": 1795811131.602548,
+    "seen": 1796909587.5718126,
+    "ast_hash": "b5f39800abd56e9f7c9be8a7e1127b45",
+    "semantic_hash": "b5f39800abd56e9f7c9be8a7e1127b45"
+  },
+  "static/Scripts/galaxy/regions.js": {
+    "mtime": 1795641717.1755462,
+    "seen": 1796909587.5718133,
+    "ast_hash": "def05070ed60887bf46e1bdd54fb47c2",
+    "semantic_hash": "def05070ed60887bf46e1bdd54fb47c2"
+  },
+  "static/Scripts/galaxy/setup.js": {
+    "mtime": 1795443878.0208256,
+    "seen": 1796909587.5718145,
+    "ast_hash": "16dfffde6192df19d8e15fd4a1be5d58",
+    "semantic_hash": "16dfffde6192df19d8e15fd4a1be5d58"
+  },
+  "static/Scripts/galaxy/shaders.js": {
+    "mtime": 1795714623.2614005,
+    "seen": 1796909587.5718155,
+    "ast_hash": "757f0ff79154bef538d907a75868de2d",
+    "semantic_hash": "757f0ff79154bef538d907a75868de2d"
+  },
+  "static/Scripts/galaxy/starfield.js": {
+    "mtime": 1795811213.1297636,
+    "seen": 1796909587.571816,
+    "ast_hash": "1d6d262d9b3a1d17328c11334437b23b",
+    "semantic_hash": "1d6d262d9b3a1d17328c11334437b23b"
+  },
+  "static/Scripts/galaxy/structures.js": {
+    "mtime": 1795545867.9002783,
+    "seen": 1796909587.5718167,
+    "ast_hash": "2c71fcf6d2becf4d334f4dfdde152f16",
+    "semantic_hash": "2c71fcf6d2becf4d334f4dfdde152f16"
+  },
+  "static/Scripts/galaxy/territories.js": {
+    "mtime": 1795640835.116163,
+    "seen": 1796909587.5718174,
+    "ast_hash": "d923507c89d45178e1a0b71ee85eb5a6",
+    "semantic_hash": "d923507c89d45178e1a0b71ee85eb5a6"
+  },
+  "static/Scripts/galaxy/units.js": {
+    "mtime": 1795798103.9520252,
+    "seen": 1796909587.5718179,
+    "ast_hash": "240060e7c05231b592a9f535ff6bcc5e",
+    "semantic_hash": "240060e7c05231b592a9f535ff6bcc5e"
+  },
+  "static/Scripts/galaxy/util.js": {
+    "mtime": 1795802426.5399108,
+    "seen": 1796909587.5718188,
+    "ast_hash": "6a517f93dc46c46cba2f0fb468904afa",
+    "semantic_hash": "6a517f93dc46c46cba2f0fb468904afa"
+  },
+  "static/Scripts/galaxy/view.js": {
+    "mtime": 1796553797.7652864,
+    "seen": 1796909587.5718195,
+    "ast_hash": "60c27c79939417d01fd3f83eb9a011bf",
+    "semantic_hash": "60c27c79939417d01fd3f83eb9a011bf"
+  },
+  "static/Styles/GalaxyStyles.css": {
+    "mtime": 1796553797.7667992,
+    "seen": 1796909587.5718203,
+    "ast_hash": "14341aa010d59f20bdc5a10e6fa0f47b",
+    "semantic_hash": "14341aa010d59f20bdc5a10e6fa0f47b"
+  },
+  "static/Styles/Solar.css": {
+    "mtime": 1796554953.6544628,
+    "seen": 1796909587.5718207,
+    "ast_hash": "43ea7bbe7b5f25179638fc7f60f7aef4",
+    "semantic_hash": "43ea7bbe7b5f25179638fc7f60f7aef4"
+  },
+  "static/Styles/SystemStyles.css": {
+    "mtime": 1789728217.1135576,
+    "seen": 1796909587.5718215,
+    "ast_hash": "679a9cccd496b47fa5f4fc98c837067c",
+    "semantic_hash": "679a9cccd496b47fa5f4fc98c837067c"
+  },
+  "static/Styles/Tokens.css": {
+    "mtime": 1795714721.5771377,
+    "seen": 1796909587.5718224,
+    "ast_hash": "4593b3b2958c0ee94440ceedafef0907",
+    "semantic_hash": "4593b3b2958c0ee94440ceedafef0907"
+  },
+  "static/Styles/UniverseStyles.css": {
+    "mtime": 1791383833.2710648,
+    "seen": 1796909587.5718231,
+    "ast_hash": "bf146a1388116c6fff3bb0cf65b77d23",
+    "semantic_hash": "bf146a1388116c6fff3bb0cf65b77d23"
+  },
+  "AGENTS.md": {
+    "mtime": 1796909261.603462,
+    "seen": 1796909587.5718238,
+    "ast_hash": "3b24ab7f7c0e3d15d145d51df145a1f9",
+    "semantic_hash": "3b24ab7f7c0e3d15d145d51df145a1f9"
+  },
+  "CODE_OF_CONDUCT.md": {
+    "mtime": 1789728217.0069118,
+    "seen": 1796909587.5718246,
+    "ast_hash": "1b6cc588433793cf56917f225c4e4f84",
+    "semantic_hash": "1b6cc588433793cf56917f225c4e4f84"
+  },
+  "DESIGN.md": {
+    "mtime": 1795719636.7105057,
+    "seen": 1796909587.5718255,
+    "ast_hash": "1ce34beca7060522fea084ab079f9eed",
+    "semantic_hash": "1ce34beca7060522fea084ab079f9eed"
+  },
+  "README.md": {
+    "mtime": 1789728969.694942,
+    "seen": 1796909587.5718262,
+    "ast_hash": "e968141bedafa2a16fd338efe3d4db4e",
+    "semantic_hash": "e968141bedafa2a16fd338efe3d4db4e"
+  },
+  "sections/Solar.html": {
+    "mtime": 1796554997.202679,
+    "seen": 1796909587.571827,
+    "ast_hash": "12f9cbe936f8cbbb670dd1d53052fbad",
+    "semantic_hash": "12f9cbe936f8cbbb670dd1d53052fbad"
+  },
+  "sections/System.html": {
+    "mtime": 1789728942.2255692,
+    "seen": 1796909587.5718274,
+    "ast_hash": "d4886a23e442e3102c5c98c7db4b1b37",
+    "semantic_hash": "d4886a23e442e3102c5c98c7db4b1b37"
+  },
+  "sections/Universe.html": {
+    "mtime": 1795801725.7087908,
+    "seen": 1796909587.5718281,
+    "ast_hash": "2814293176a106c42b9121a4a7f66b61",
+    "semantic_hash": "2814293176a106c42b9121a4a7f66b61"
+  }
+}

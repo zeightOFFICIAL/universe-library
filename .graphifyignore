@@ -1,0 +1,9 @@
+# Keep the knowledge graph to code and docs.
+# Photos, textures and icons carry no structure worth a vision pass.
+static/Images/
+static/LinkImages/
+static/Icons/
+# Vendored third-party code and old Russian docs.
+static/Vendor/
+deprecated/
+graphify-out/

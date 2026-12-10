@@ -175,7 +175,7 @@ The code in `static/Scripts/galaxy/` is the source of truth, and its comments ar
   - `stellar_objects` (name, kind blackhole|neutron|star, note, about, l, b, d, mass, radius, radius_km → `radiusKm`, temperature, luminosity).
   - `territories` (name, color, source, note, sectors, points, members, fictional, hidden, sort; 2026-11-26, **empty**): nations and factions for the owner's own worlds. `sectors` is space-separated sector names (`K16 K17 L16`), filled as squares with a border round the set; or `points`, a polygon `X,Y; X,Y; …` in the readout's galactocentric kly; `members` names places on the map (comma-separated) that take its colour while the layer is on. While the table is empty the layer's switch is hidden. Tested with two temporary rows (a sector set and a polygon), then removed.
 
-  Row counts on 2026-11-26 (after the content round the same day, which added 93 rows: 44 deep-sky objects, 30 stellar objects, 14 planetary systems and 5 fiction places at real stars, every l/b computed from J2000 RA/Dec): `galaxy_placement` 8, `deep_sky` 106, `planetary_systems` 22, `fiction_places` 29, `spacecraft` 5, `stellar_objects` 52 (12 black holes, 13 neutron stars, 27 stars), `territories` 0. New photos come from each object's English Wikipedia lead image (free licences only, charts and maps skipped), into `static/Images/DeepSky/` with their entries in `image_sources.py`.
+  Row counts on 2026-11-26 (after the content round the same day, which added 93 rows: 44 deep-sky objects, 30 stellar objects, 14 planetary systems and 5 fiction places at real stars, every l/b computed from J2000 RA/Dec): `galaxy_placement` 8, `deep_sky` 106, `planetary_systems` 22, `fiction_places` 29, `spacecraft` 5, `stellar_objects` 52 (12 black holes, 13 neutron stars, 27 stars), `territories` 0. **Second content round, 2026-12-10** (198 rows, no photos yet): `deep_sky` 190 (every Galactic Messier object but M24, M40 and M73 is now in, plus more nebulae, planetaries, remnants and clusters), `stellar_objects` 84, `planetary_systems` 55, `fiction_places` 78 (Star Trek, Halo, Alien, Dune, Larry Niven's Known Space, Project Hail Mary, Lost in Space and Babylon 5 at real stars; 16 more Mass Effect places; Warhammer 40,000; Voyager's Ocampa and the Gamma Quadrant end of the Bajoran wormhole). l/b were computed from J2000 RA/Dec with the same transform (it reproduces the existing rows to 0.01°). **The new Mass Effect x/z are approximate**: the system and cluster names were checked against game guides, but the positions were set from each cluster's neighbours relative to the six rows read off the ME3 map, not measured on the map. The new Warhammer 40,000 rows are east/north offsets from Terra, turned into the frame Cadia and Macragge already use. New photos come from each object's English Wikipedia lead image (free licences only, charts and maps skipped), into `static/Images/DeepSky/` with their entries in `image_sources.py`.
 
   Rows are listed in `id` order (placements by `sort`). The galaxies, the arms, the celestial pole and the credits stay static in `galaxy.py`. The move was checked by comparing the page data before and after: identical. Card photos still come from `image_sources.py` (§7.8).
 - The placement is keyed by href. Real systems give `l`/`b` (deg) and `d` (ly). Fictional ones give `x`/`z` (ly) plus a `source`. `hidden: True` keeps a system out of the view.
@@ -326,3 +326,21 @@ The code in `static/Scripts/galaxy/` is the source of truth, and its comments ar
 - The Sass toolchain is kept on purpose for future SCSS, even though nothing uses `{% compress %}` yet.
 - The settings are for development only. There is no production static serving (`STATIC_ROOT = compiled/`) and no deployment config.
 - Commit messages are version numbers (`0.8.2.2`, `0.8.2.1b`, …).
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+
+Rules:
+- When graphify-out/graph.json exists, use the graph before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. For a precise structural lookup, run a terse `file:line` command — `graphify def NAME`, `graphify callers NAME` / `graphify callees NAME` (add `--depth 3` for callers of callers), `graphify chain FROM TO`, `graphify importers FILE`, `graphify tests NAME`, or `graphify outline FILE`; `callers` already cross-checks with rg, so do not grep again to confirm. Use `graphify query "<question>"` for a broad question about how a feature spans files. Read raw files only for the lines these commands point to. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+# graphify
+- **graphify** (`.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
+When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.

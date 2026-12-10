@@ -121,7 +121,8 @@ export const COMPOSITE_FRAGMENT = /* glsl */ `
      * soft-edged ghosts runs from it through the middle of the frame and beyond, in
      * the house colours, with a thin halo ring round the source and a faint level
      * streak through it. No texture reads: a few distances per pixel, and nothing at
-     * all while the amount is zero. Off in lite.
+     * all while the amount is zero. On in every tier (owner, 2026-12-10: it was off
+     * in lite, which is what a laptop on battery gets).
      */
     /*
      * A ghost is mostly its rim (2026-11-28: a solid disc read as a brown sticker in
@@ -218,7 +219,7 @@ export const POST = {
     shadowTint: new THREE.Color(0.004, 0.005, 0.012),
     // lens flare: the strongest it gets (view.updateFlare sets the amount each frame)
     flare: 1.0,
-    flareOn: !LITE,
+    flareOn: true,
 };
 
 export class PostPipeline {
@@ -301,10 +302,8 @@ export class PostPipeline {
             uFlareTint: { value: new THREE.Color(1, 0.9, 0.8) },
             uAspect: { value: 1 },
         });
-        if (!LITE) {
-            this.composite.defines = { FLARE: 1 };
-            this.composite.needsUpdate = true;
-        }
+        this.composite.defines = { FLARE: 1 };
+        this.composite.needsUpdate = true;
         this.quad = new THREE.Mesh(geometry, this.down);
         this.quad.frustumCulled = false;
         this.quadScene = new THREE.Scene();
